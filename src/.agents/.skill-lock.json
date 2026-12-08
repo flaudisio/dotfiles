@@ -19,15 +19,27 @@
     "zed"
   ],
   "skills": {
+    "alerting-irm": {
+      "commit": "8fb72a527961f05e708f53d2a0500709e12d7970",
+      "installedAt": "2026-10-19T21:47:33.841Z",
+      "pluginName": "grafana-core",
+      "ref": "8fb72a527961f05e708f53d2a0500709e12d7970",
+      "skillFolderHash": "6fd33f3b7db75adc65b9a86e1faee0d7ef707183",
+      "skillPath": "skills/grafana-core/alerting-irm/SKILL.md",
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "updatedAt": "2026-12-08T21:49:31.261Z"
+    },
     "bats-testing-patterns": {
-      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
-      "installedAt": "2026-12-08T12:21:36.849Z",
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "installedAt": "2026-12-08T21:48:45.280Z",
       "skillFolderHash": "b6412f33829c899a7e7b9fde6ca92cabfda58ab6",
       "skillPath": "plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md",
       "source": "wshobson/agents",
       "sourceType": "github",
       "sourceUrl": "https://github.com/wshobson/agents.git",
-      "updatedAt": "2026-12-08T12:28:56.878Z"
+      "updatedAt": "2026-12-08T21:48:45.280Z"
     }
   },
   "version": 3
