@@ -21,6 +21,7 @@ and prek in days, pnpm in minutes, uv and mise with their own duration strings.
 
 - `bash` and `git`
 - `vim`, if you want the Vim plugins
+- `npx` (Node.js) and `jq`, to install agent skills from the global lock file
 - [mise](https://mise.jdx.dev), for the maintenance tasks below
 
 ## Installation
@@ -37,7 +38,9 @@ cd ~/.dotfiles
 - a directory such as `src/.config/` becomes `$HOME/.config/`, with each child symlinked
   into it
 
-It also clones the Vim plugins listed in the script into `~/.vim/pack/plugins/start/`.
+It also clones the Vim plugins listed in the script into `~/.vim/pack/plugins/start/`. When
+`npx` and `jq` are on `PATH`, it installs each agent skill at the commit recorded in
+`~/.agents/.skill-lock.json`, leaving that lock file untouched.
 
 Existing files are not overwritten by default. Pass `--force` to replace them, or `--help`
 for usage:

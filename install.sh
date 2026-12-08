@@ -76,6 +76,34 @@ function install_vim_plugins()
     done
 }
 
+function install_skills()
+{
+    local lock="${HOME}/.agents/.skill-lock.json"
+    local commit
+    local name
+    local source
+
+    echo "--> Installing agent skills from the global lock..."
+
+    if ! command -v npx > /dev/null || ! command -v jq > /dev/null ; then
+        echo "--> Skipping agent skills: 'npx' or 'jq' not found"
+        return 0
+    fi
+
+    # shortcut: only GitHub entries are restored, extend the jq filter when the
+    # lock gains other source types. --no-lockfile keeps the lock (a symlink into
+    # this repository) untouched.
+    while IFS=$'\t' read -r name source commit ; do
+        echo "--> Installing skill '$name'"
+
+        npx skills add "${source}@${commit}" --skill "$name" -g -y --no-lockfile
+    done < <( jq -r '
+        .skills | to_entries[]
+        | select(.value.commit and .value.sourceType == "github")
+        | [ .key, .value.source, .value.commit ]
+        | @tsv' "$lock" )
+}
+
 function main()
 {
     while [[ $# -gt 0 ]] ; do
@@ -99,6 +127,7 @@ function main()
 
     install_dotfiles
     install_vim_plugins
+    install_skills
 
     echo "--> Done"
 }
