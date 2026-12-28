@@ -1,7 +1,7 @@
 [tools]
 "pipx:bump-my-version" = "1"
 prek = "latest"
-shellcheck = "0.11"
+shellcheck = "0.12"
 
 [tasks.lint]
 description = "Run lint"
