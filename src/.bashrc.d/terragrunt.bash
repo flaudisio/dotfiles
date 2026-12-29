@@ -14,10 +14,10 @@ if command -v mise &> /dev/null ; then
     export TG_TF_PATH="${HOME}/.local/share/mise/shims/terraform"
 fi
 
-# Provider cache for improved performance
-# Ref: https://terragrunt.gruntwork.io/docs/troubleshooting/performance/#provider-cache
-# https://terragrunt.gruntwork.io/docs/reference/cli/commands/run/#provider-cache
+# Provider cache for improved performance. Uses the same folder configured in ~/.terraformrc
+# Ref: https://docs.terragrunt.com/reference/cli/commands/run/#provider-cache
 export TG_PROVIDER_CACHE="1"
+export TG_PROVIDER_CACHE_DIR="${HOME}/.terraform.d/plugin-cache"
 
 # Fetch dependency outputs from state instead of running 'terraform output' (WAY faster!)
 # Ref: https://terragrunt.gruntwork.io/docs/troubleshooting/performance/#fetching-output-from-state
