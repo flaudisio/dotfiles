@@ -17,7 +17,7 @@ fi
 # Provider cache for improved performance. Uses the same folder configured in ~/.terraformrc
 # Ref: https://docs.terragrunt.com/reference/cli/commands/run/#provider-cache
 export TG_PROVIDER_CACHE="1"
-export TG_PROVIDER_CACHE_DIR="${HOME}/.terraform.d/plugin-cache"
+export TG_PROVIDER_CACHE_DIR="${HOME}/.cache/terraform/plugin-cache"
 
 # Fetch dependency outputs from state instead of running 'terraform output' (WAY faster!)
 # Ref: https://terragrunt.gruntwork.io/docs/troubleshooting/performance/#fetching-output-from-state
